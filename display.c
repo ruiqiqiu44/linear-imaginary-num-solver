@@ -1,5 +1,6 @@
 #include "pico/stdlib.h"
 #include "hardware/spi.h"
+#include "display.h"
 
 /*
 datasheet: https://newhavendisplay.com/content/datasheets/ST7789V.pdf
@@ -15,6 +16,53 @@ datasheet: https://newhavendisplay.com/content/datasheets/ST7789V.pdf
 #define PIN_RST  14
 #define PIN_BL 15
 
+void colour_converter(uint32_t og_colour, uint8_t *colour_ptr){
+  //convert rgb888 to rgb565 along with big endian byte order correctness
+  //colour ptr is an array with len 2
+
+  uint8_t red = extract_8bit_32(og_colour, 23, 16) >> 3;
+  uint8_t green = extract_8bit_32(og_colour, 15, 8) >> 2;
+  uint8_t blue = extract_8bit_32(og_colour, 7, 0) >> 3;
+
+  uint16_t copy = (red << 11) | (green << 5) | (blue);
+  colour_ptr[0] = extract_8bit_16(copy, 15, 8);
+  colour_ptr[1] = extract_8bit_16(copy, 7, 0);
+
+
+}
+
+uint8_t extract_8bit_32(uint32_t data, uint8_t end, uint8_t start){
+  uint32_t mask = ((1UL << (end - start + 1)) - 1) << start;
+  uint32_t extracted = (data & mask) >> start;
+
+
+  return (uint8_t) extracted;
+}
+
+uint8_t extract_8bit_16(uint16_t data, uint8_t end, uint8_t start){
+  uint16_t mask = ((1UL << (end - start + 1)) - 1) << start;
+  uint16_t extracted = (data & mask) >> start;
+
+
+  return (uint8_t) extracted;
+}
+
+uint8_t* revert_bytes(uint8_t *ptr, uint8_t len){
+  uint8_t copy[len];
+  for (uint8_t i = 0; i < len; i++){
+    copy[i] = ptr[i];
+  }
+
+  uint8_t count = 0;
+
+  for (uint8_t i = len; i > 0; i--){
+    ptr[count] = copy[i - 1];
+    count ++;
+  }
+
+  return ptr;
+  
+}
 
 void lcd_reset() {
   gpio_put(PIN_RST, 0);
@@ -77,16 +125,30 @@ void lcd_init(){
 
 void lcd_fill_screen(const uint8_t *colour) {
   lcd_write_cmd((const uint8_t[]){0x2C}); // Memory write (send ONCE)
+  gpio_put(PIN_DC,1);
+  gpio_put(PIN_CS,0);
 
   for (uint32_t i = 0; i < 240 * 320; i++) {
-    lcd_write_data(colour, 2);
+    spi_write_blocking(SPI_PORT,colour,2);
 
   }
+
+  gpio_put(PIN_CS,1);
 }
 
 int main(){
   lcd_init();
-  lcd_fill_screen((const uint8_t[]){0x00, 0xFF});
+
+  uint8_t colour_ptr[2];
+  uint32_t colour =  0xFF00;
+  colour_converter(colour,colour_ptr);
+  lcd_fill_screen(colour_ptr);
+  // lcd_fill_screen((const uint8_t[]){0x00, 0x0F});
+
+  while (true){
+    tight_loop_contents();
+
+  }
 
   return 0;
 }
