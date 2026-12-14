@@ -163,35 +163,3 @@ void lcd_fill_window(const uint8_t *colour, uint16_t x0, uint16_t x1, uint16_t y
 
 }
 
-int main(){
-  lcd_init();
-
-  uint8_t colour_ptr[2];
-  uint32_t colour =  0xFF00;
-  colour_converter(colour,colour_ptr);
-  lcd_fill_screen(colour_ptr);
-  // lcd_fill_screen((const uint8_t[]){0x00, 0x0F});
-  colour_converter(0x00008B,colour_ptr);
-
-  for (uint8_t i = 0; i < 4; i++){
-    for (uint8_t x = 0; x < 3; x++){
-      if (i == 3){
-        lcd_fill_window(colour_ptr, 50*x + 90, 50*x +91, 70 * (i) + 20, 70 * (i)+70);
-      }else{
-        lcd_fill_window(colour_ptr, 50*x + 90, 50*x +91, 60 * (i) + 20, 60 * (i)+70);
-      }
-      
-    }
-  }
-
-  lcd_fill_window(colour_ptr, 70, 219, 205, 206);
-
-
-  while (true){
-    tight_loop_contents();
-
-  }
-
-  return 0;
-}
-

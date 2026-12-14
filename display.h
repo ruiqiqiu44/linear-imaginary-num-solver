@@ -12,5 +12,6 @@ void lcd_write_data(const uint8_t *data, size_t len);
 void lcd_write_cmd(const uint8_t *cmd);
 void lcd_init(void);
 void lcd_fill_screen(const uint8_t *colour);
+void lcd_fill_window(const uint8_t *colour, uint16_t x0, uint16_t x1, uint16_t y0, uint16_t y1);
 
 #endif

@@ -35,7 +35,7 @@ pico_sdk_init()
 
 # Add executable. Default name is the project name, version 0.1
 
-add_executable(complex_matrix complex_matrix.c display.c)
+add_executable(complex_matrix display.c input_interface.c main.c)
 
 pico_set_program_name(complex_matrix "complex_matrix")
 pico_set_program_version(complex_matrix "0.1")
