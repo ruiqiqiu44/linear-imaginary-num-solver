@@ -136,6 +136,33 @@ void lcd_fill_screen(const uint8_t *colour) {
   gpio_put(PIN_CS,1);
 }
 
+
+void lcd_fill_window(const uint8_t *colour, uint16_t x0, uint16_t x1, uint16_t y0, uint16_t y1){
+  uint8_t x0_array [2] = {extract_8bit_16(x0,15,8), extract_8bit_16(x0,7,0)};
+  uint8_t x1_array [2] = {extract_8bit_16(x1,15,8), extract_8bit_16(x1,7,0)};
+  uint8_t y0_array [2] = {extract_8bit_16(y0,15,8), extract_8bit_16(y0,7,0)};
+  uint8_t y1_array [2] = {extract_8bit_16(y1,15,8), extract_8bit_16(y1,7,0)};
+  
+  lcd_write_cmd((const uint8_t[]){0x2A});// column address set
+  lcd_write_data(x0_array,2);
+  lcd_write_data(x1_array,2);
+  lcd_write_cmd((const uint8_t[]){0x2B});// row address set
+  lcd_write_data(y0_array,2);
+  lcd_write_data(y1_array,2);
+
+  lcd_write_cmd((const uint8_t[]){0x2C});
+  gpio_put(PIN_DC,1);
+  gpio_put(PIN_CS,0);
+
+  for (uint32_t i = 0; i < (x1 - x0 + 1) * (y1 - y0 + 1); i++) {
+    spi_write_blocking(SPI_PORT,colour,2);
+
+  }
+
+  gpio_put(PIN_CS,1);
+
+}
+
 int main(){
   lcd_init();
 
@@ -144,6 +171,21 @@ int main(){
   colour_converter(colour,colour_ptr);
   lcd_fill_screen(colour_ptr);
   // lcd_fill_screen((const uint8_t[]){0x00, 0x0F});
+  colour_converter(0x00008B,colour_ptr);
+
+  for (uint8_t i = 0; i < 4; i++){
+    for (uint8_t x = 0; x < 3; x++){
+      if (i == 3){
+        lcd_fill_window(colour_ptr, 50*x + 90, 50*x +91, 70 * (i) + 20, 70 * (i)+70);
+      }else{
+        lcd_fill_window(colour_ptr, 50*x + 90, 50*x +91, 60 * (i) + 20, 60 * (i)+70);
+      }
+      
+    }
+  }
+
+  lcd_fill_window(colour_ptr, 70, 219, 205, 206);
+
 
   while (true){
     tight_loop_contents();
