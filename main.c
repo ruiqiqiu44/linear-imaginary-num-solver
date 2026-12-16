@@ -9,6 +9,7 @@ int main(){
 
   uint8_t colour_ptr[2];
   uint32_t colour =  0xFF00;
+  POSITION pos = {0};
   colour_converter(colour,colour_ptr);
   lcd_fill_screen(colour_ptr);
   // lcd_fill_screen((const uint8_t[]){0x00, 0x0F});
@@ -26,11 +27,13 @@ int main(){
   }
 
   lcd_fill_window(colour_ptr, 70, 219, 205, 206);
+  lcd_write_cursor(colour_ptr, pos.pos_x, pos.pos_y);
 
 
   while (true){
     // tight_loop_contents();
-    read_usb();
+    read_usb(&pos, colour_ptr);
+
 
   }
 

@@ -13,5 +13,6 @@ void lcd_write_cmd(const uint8_t *cmd);
 void lcd_init(void);
 void lcd_fill_screen(const uint8_t *colour);
 void lcd_fill_window(const uint8_t *colour, uint16_t x0, uint16_t x1, uint16_t y0, uint16_t y1);
+void lcd_write_cursor(const uint8_t *colour, uint8_t x, uint8_t y);
 
 #endif

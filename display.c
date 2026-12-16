@@ -1,6 +1,8 @@
 #include "pico/stdlib.h"
 #include "hardware/spi.h"
+#include "input_interface.h"
 #include "display.h"
+
 
 /*
 datasheet: https://newhavendisplay.com/content/datasheets/ST7789V.pdf
@@ -161,5 +163,15 @@ void lcd_fill_window(const uint8_t *colour, uint16_t x0, uint16_t x1, uint16_t y
 
   gpio_put(PIN_CS,1);
 
+}
+
+
+void lcd_write_cursor(const uint8_t *colour, uint8_t x, uint8_t y){
+
+  if (y == 3){
+        lcd_fill_window(colour, 50*x + 70, 50*x +91, 70 * (y) + 20, 70 * (y)+70);
+      }else{
+        lcd_fill_window(colour, 50*x + 70, 50*x +91, 60 * (y) + 20, 60 * (y)+70);
+      }
 }
 

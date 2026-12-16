@@ -1,3 +1,6 @@
+#ifndef INPUT_INTERFACE
+#define INPUT_INTERFACE
+
 typedef enum {
   INPUT_0,
   INPUT_1,
@@ -22,4 +25,11 @@ typedef enum {
   INPUT_LEFT = 0x4B
 } INPUT_TYPE;
 
-INPUT_TYPE read_usb();
+typedef struct{
+  uint8_t pos_x;
+  uint8_t pos_y;
+} POSITION;
+
+INPUT_TYPE read_usb(POSITION *pos_ptr, uint8_t *colour);
+
+#endif
