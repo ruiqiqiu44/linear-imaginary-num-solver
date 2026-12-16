@@ -30,6 +30,6 @@ typedef struct{
   uint8_t pos_y;
 } POSITION;
 
-INPUT_TYPE read_usb(POSITION *pos_ptr, uint8_t *colour);
+INPUT_TYPE read_usb(POSITION *pos_ptr, uint8_t *colour, uint8_t *bg_colour);
 
 #endif

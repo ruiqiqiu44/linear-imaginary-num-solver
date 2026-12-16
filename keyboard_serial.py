@@ -16,17 +16,13 @@ def on_press(key):
         elif key == keyboard.Key.esc:
             return False  # Stop listener
         elif key == keyboard.Key.up:
-            pico.write(0x48)
-            print(b'\x1b[A'.hex())
+            pico.write(b'\x48')
         elif key == keyboard.Key.down:
-            pico.write(0x50)
-            print(b'\x1b[B'.hex())
+            pico.write(b"\x50")
         elif key == keyboard.Key.right:
-            pico.write(0x4D)
-            print(b'\x1b[C'.hex())
+            pico.write(b"\x4D")
         elif key == keyboard.Key.left:
-            pico.write(0x4B)
-            print(b'\x1b[D'.hex())
+            pico.write(b"\x4B")
 
 
 with keyboard.Listener(on_press=on_press) as listener:

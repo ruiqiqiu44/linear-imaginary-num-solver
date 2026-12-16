@@ -169,9 +169,18 @@ void lcd_fill_window(const uint8_t *colour, uint16_t x0, uint16_t x1, uint16_t y
 void lcd_write_cursor(const uint8_t *colour, uint8_t x, uint8_t y){
 
   if (y == 3){
-        lcd_fill_window(colour, 50*x + 70, 50*x +91, 70 * (y) + 20, 70 * (y)+70);
+        lcd_fill_window(colour, 50*x + 90, 50*x +111, 70 * (y) + 20, 70 * (y)+70);
       }else{
-        lcd_fill_window(colour, 50*x + 70, 50*x +91, 60 * (y) + 20, 60 * (y)+70);
+        lcd_fill_window(colour, 50*x + 90, 50*x +111, 60 * (y) + 20, 60 * (y)+70);
+      }
+}
+
+void lcd_erase_cursor(const uint8_t *colour, uint8_t x, uint8_t y){
+
+  if (y == 3){
+        lcd_fill_window(colour, 50*x + 92, 50*x +111, 70 * (y) + 20, 70 * (y)+70);
+      }else{
+        lcd_fill_window(colour, 50*x + 92, 50*x +111, 60 * (y) + 20, 60 * (y)+70);
       }
 }
 

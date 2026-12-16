@@ -8,10 +8,11 @@ int main(){
   stdio_init_all();
 
   uint8_t colour_ptr[2];
+  uint8_t bg_colour_ptr[2];
   uint32_t colour =  0xFF00;
   POSITION pos = {0};
-  colour_converter(colour,colour_ptr);
-  lcd_fill_screen(colour_ptr);
+  colour_converter(colour,bg_colour_ptr);
+  lcd_fill_screen(bg_colour_ptr);
   // lcd_fill_screen((const uint8_t[]){0x00, 0x0F});
   colour_converter(0x00008B,colour_ptr);
 
@@ -32,7 +33,7 @@ int main(){
 
   while (true){
     // tight_loop_contents();
-    read_usb(&pos, colour_ptr);
+    read_usb(&pos, colour_ptr, bg_colour_ptr);
 
 
   }
